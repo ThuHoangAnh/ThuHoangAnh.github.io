@@ -1,0 +1,203 @@
+export default function PortfolioWebsite() {
+  const projects = [
+    {
+      title: "Heart Disease Prediction",
+      description:
+        "Built a Streamlit-based ML app to predict heart disease risk using clinical data. Compared multiple models and applied feature engineering to improve performance.",
+      github: "https://github.com/ThuHoangAnh/Heart-Disease-Prediction",
+      demo: "https://heart-disease-prediction-c3ruqi2bkcwzd949snlw6e.streamlit.app",
+      tags: ["Machine Learning", "Streamlit", "Scikit-learn"],
+    },
+    {
+      title: "Video Action Recognition",
+      description:
+        "Built a video classification system using Vision Transformer (ViT) with pretrained VideoMAE. Applied temporal test-time augmentation and achieved 0.78 validation accuracy.",
+      github: "https://github.com/ThuHoangAnh/Video-Action-Classification",
+      tags: ["Deep Learning", "PyTorch", "Computer Vision"],
+    },
+    {
+      title: "Environmental Data Collection System using IoT",
+      description:
+        "Designed a distributed sensor network for environmental monitoring and developed a central server for data aggregation, storage, and visualization.",
+      tags: ["IoT", "Embedded Systems", "Data Collection"],
+    },
+  ];
+
+  const skills = [
+    "Python",
+    "PyTorch",
+    "Scikit-learn",
+    "Streamlit",
+    "Transformers",
+    "Pandas",
+    "NumPy",
+    "Matplotlib",
+    "Git",
+    "SQL",
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="mx-auto max-w-6xl px-6 py-10 md:px-10">
+        <header className="grid gap-6 md:grid-cols-[1.3fr_0.7fr] md:items-center">
+          <div>
+            <p className="mb-3 inline-block rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-sm text-slate-300">
+              AI / ML Portfolio
+            </p>
+            <h1 className="text-4xl font-bold tracking-tight md:text-6xl">Thu Hoang</h1>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
+              AI-focused engineer with hands-on experience in machine learning and deep learning,
+              with strong problem-solving skills in troubleshooting and system diagnostics.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="https://github.com/ThuHoangAnh"
+                className="rounded-2xl bg-white px-5 py-3 font-medium text-slate-950 shadow-lg transition hover:scale-[1.02]"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://heart-disease-prediction-c3ruqi2bkcwzd949snlw6e.streamlit.app"
+                className="rounded-2xl border border-slate-700 px-5 py-3 font-medium text-white transition hover:bg-slate-900"
+              >
+                Live Demo
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-fuchsia-900/40 via-slate-900 to-cyan-900/30 p-6 shadow-2xl">
+            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
+              <h2 className="text-lg font-semibold">Quick Overview</h2>
+              <div className="mt-4 space-y-3 text-sm text-slate-300">
+                <p><span className="font-medium text-white">Focus:</span> Machine Learning, Deep Learning, AI Applications</p>
+                <p><span className="font-medium text-white">Strengths:</span> ML systems, troubleshooting, deployment</p>
+                <p><span className="font-medium text-white">Best Project:</span> Heart Disease Prediction App</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section className="mt-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Featured work</p>
+              <h2 className="mt-2 text-3xl font-semibold">Projects</h2>
+            </div>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {projects.map((project) => (
+              <article
+                key={project.title}
+                className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl"
+              >
+                <h3 className="text-xl font-semibold">{project.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-300">{project.description}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {project.github && project.github !== "#" && (
+                    <a
+                      href={project.github}
+                      className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium transition hover:bg-slate-800"
+                    >
+                      GitHub Repository
+                    </a>
+                  )}
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      className="rounded-xl bg-fuchsia-600 px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+                    >
+                      Live Demo
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16 grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
+          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
+            <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Background</p>
+            <h2 className="mt-2 text-3xl font-semibold">Experience & Education</h2>
+            <div className="mt-6 space-y-6 text-slate-300">
+              <div>
+                <h3 className="font-semibold text-white">Technical Support Engineer</h3>
+                <p className="text-sm text-slate-400">Jan 2024 – Present</p>
+                <p className="mt-2 text-sm leading-7">
+                  Diagnosed recurring customer system issues using logs and performance traces,
+                  collaborated with engineering teams, and improved troubleshooting efficiency.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-white">Network Engineer</h3>
+                <p className="text-sm text-slate-400">2017 – 2019</p>
+                <p className="mt-2 text-sm leading-7">
+                  Configured and troubleshot network security devices and supported stable,
+                  secure enterprise environments.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-white">Education</h3>
+                <p className="mt-2 text-sm leading-7">
+                  B.E. Electronics & Telecommunications Engineering<br />
+                  B.A. English Linguistics and Literature
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
+            <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Core stack</p>
+            <h2 className="mt-2 text-3xl font-semibold">Skills</h2>
+            <div className="mt-6 flex flex-wrap gap-3">
+              {skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-2 text-sm text-slate-200"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <footer className="mt-16 rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-2xl font-semibold">Let’s connect</h2>
+              <p className="mt-2 text-slate-300">
+                Open to AI/ML opportunities, collaboration, and technical discussions.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://github.com/ThuHoangAnh"
+                className="rounded-2xl border border-slate-700 px-5 py-3 font-medium transition hover:bg-slate-800"
+              >
+                GitHub
+              </a>
+              <a
+                href="mailto:anhthu.hoang2494@gmail.com"
+                className="rounded-2xl bg-white px-5 py-3 font-medium text-slate-950 transition hover:scale-[1.02]"
+              >
+                Email
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+}
