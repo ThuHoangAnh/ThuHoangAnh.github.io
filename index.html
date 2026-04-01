@@ -1,203 +1,333 @@
-export default function PortfolioWebsite() {
-  const projects = [
-    {
-      title: "Heart Disease Prediction",
-      description:
-        "Built a Streamlit-based ML app to predict heart disease risk using clinical data. Compared multiple models and applied feature engineering to improve performance.",
-      github: "https://github.com/ThuHoangAnh/Heart-Disease-Prediction",
-      demo: "https://heart-disease-prediction-c3ruqi2bkcwzd949snlw6e.streamlit.app",
-      tags: ["Machine Learning", "Streamlit", "Scikit-learn"],
-    },
-    {
-      title: "Video Action Recognition",
-      description:
-        "Built a video classification system using Vision Transformer (ViT) with pretrained VideoMAE. Applied temporal test-time augmentation and achieved 0.78 validation accuracy.",
-      github: "https://github.com/ThuHoangAnh/Video-Action-Classification",
-      tags: ["Deep Learning", "PyTorch", "Computer Vision"],
-    },
-    {
-      title: "Environmental Data Collection System using IoT",
-      description:
-        "Designed a distributed sensor network for environmental monitoring and developed a central server for data aggregation, storage, and visualization.",
-      tags: ["IoT", "Embedded Systems", "Data Collection"],
-    },
-  ];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truong Pham Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  const skills = [
-    "Python",
-    "PyTorch",
-    "Scikit-learn",
-    "Streamlit",
-    "Transformers",
-    "Pandas",
-    "NumPy",
-    "Matplotlib",
-    "Git",
-    "SQL",
-  ];
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
 
-  return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="mx-auto max-w-6xl px-6 py-10 md:px-10">
-        <header className="grid gap-6 md:grid-cols-[1.3fr_0.7fr] md:items-center">
-          <div>
-            <p className="mb-3 inline-block rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-sm text-slate-300">
-              AI / ML Portfolio
-            </p>
-            <h1 className="text-4xl font-bold tracking-tight md:text-6xl">Thu Hoang</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
-              AI-focused engineer with hands-on experience in machine learning and deep learning,
-              with strong problem-solving skills in troubleshooting and system diagnostics.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="https://github.com/ThuHoangAnh"
-                className="rounded-2xl bg-white px-5 py-3 font-medium text-slate-950 shadow-lg transition hover:scale-[1.02]"
-              >
-                GitHub
-              </a>
-              <a
-                href="https://heart-disease-prediction-c3ruqi2bkcwzd949snlw6e.streamlit.app"
-                className="rounded-2xl border border-slate-700 px-5 py-3 font-medium text-white transition hover:bg-slate-900"
-              >
-                Live Demo
-              </a>
-            </div>
-          </div>
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
 
-          <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-fuchsia-900/40 via-slate-900 to-cyan-900/30 p-6 shadow-2xl">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-5">
-              <h2 className="text-lg font-semibold">Quick Overview</h2>
-              <div className="mt-4 space-y-3 text-sm text-slate-300">
-                <p><span className="font-medium text-white">Focus:</span> Machine Learning, Deep Learning, AI Applications</p>
-                <p><span className="font-medium text-white">Strengths:</span> ML systems, troubleshooting, deployment</p>
-                <p><span className="font-medium text-white">Best Project:</span> Heart Disease Prediction App</p>
-              </div>
-            </div>
-          </div>
-        </header>
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
 
-        <section className="mt-16">
-          <div className="mb-6 flex items-end justify-between gap-4">
-            <div>
-              <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Featured work</p>
-              <h2 className="mt-2 text-3xl font-semibold">Projects</h2>
-            </div>
-          </div>
+    .card {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      padding: 24px;
+    }
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl"
-              >
-                <h3 className="text-xl font-semibold">{project.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-300">{project.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {project.github && project.github !== "#" && (
-                    <a
-                      href={project.github}
-                      className="rounded-xl border border-slate-700 px-4 py-2 text-sm font-medium transition hover:bg-slate-800"
-                    >
-                      GitHub Repository
-                    </a>
-                  )}
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      className="rounded-xl bg-fuchsia-600 px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
-                    >
-                      Live Demo
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
 
-        <section className="mt-16 grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
-            <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Background</p>
-            <h2 className="mt-2 text-3xl font-semibold">Experience & Education</h2>
-            <div className="mt-6 space-y-6 text-slate-300">
-              <div>
-                <h3 className="font-semibold text-white">Technical Support Engineer</h3>
-                <p className="text-sm text-slate-400">Jan 2024 – Present</p>
-                <p className="mt-2 text-sm leading-7">
-                  Diagnosed recurring customer system issues using logs and performance traces,
-                  collaborated with engineering teams, and improved troubleshooting efficiency.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-semibold text-white">Network Engineer</h3>
-                <p className="text-sm text-slate-400">2017 – 2019</p>
-                <p className="mt-2 text-sm leading-7">
-                  Configured and troubleshot network security devices and supported stable,
-                  secure enterprise environments.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-semibold text-white">Education</h3>
-                <p className="mt-2 text-sm leading-7">
-                  B.E. Electronics & Telecommunications Engineering<br />
-                  B.A. English Linguistics and Literature
-                </p>
-              </div>
-            </div>
-          </div>
+    h1 {
+      font-size: 48px;
+      margin: 0 0 12px;
+      color: white;
+    }
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
-            <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Core stack</p>
-            <h2 className="mt-2 text-3xl font-semibold">Skills</h2>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-2xl border border-slate-700 bg-slate-950 px-4 py-2 text-sm text-slate-200"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+    h2 {
+      font-size: 32px;
+      margin: 0 0 16px;
+      color: white;
+    }
 
-        <footer className="mt-16 rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold">Let’s connect</h2>
-              <p className="mt-2 text-slate-300">
-                Open to AI/ML opportunities, collaboration, and technical discussions.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="https://github.com/ThuHoangAnh"
-                className="rounded-2xl border border-slate-700 px-5 py-3 font-medium transition hover:bg-slate-800"
-              >
-                GitHub
-              </a>
-              <a
-                href="mailto:anhthu.hoang2494@gmail.com"
-                className="rounded-2xl bg-white px-5 py-3 font-medium text-slate-950 transition hover:scale-[1.02]"
-              >
-                Email
-              </a>
-            </div>
-          </div>
-        </footer>
+    h3 {
+      margin-top: 0;
+      color: white;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: #cbd5e1;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #0f172a;
+    }
+
+    .btn-secondary {
+      border: 1px solid #334155;
+      color: white;
+    }
+
+    section {
+      margin-top: 48px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .project-links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .project-links a {
+      text-decoration: none;
+      color: white;
+      border: 1px solid #334155;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .project-links a.demo {
+      background: #c026d3;
+      border-color: #c026d3;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+
+    ul {
+      padding-left: 18px;
+      color: #cbd5e1;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skills span {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: #94a3b8;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <div class="badge">AI / ML Portfolio</div>
+        <h1>Thu Hoang</h1>
+        <p>
+          AI-focused engineer with hands-on experience in machine learning and deep learning,
+          with strong problem-solving skills in troubleshooting and system diagnostics.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="https://github.com/ThuHoangAnh" target="_blank">GitHub</a>
+          <a class="btn btn-secondary" href="https://heart-disease-prediction-c3ruqi2bkcwzd949snlw6e.streamlit.app" target="_blank">Live Demo</a>
+        </div>
       </div>
-    </div>
-  );
-}
+
+      <div class="card">
+        <h3>Quick Overview</h3>
+        <p><strong>Focus:</strong> Machine Learning, Deep Learning, AI Applications</p>
+        <p><strong>Strengths:</strong> ML systems, troubleshooting, deployment</p>
+        <p><strong>Best Project:</strong> Heart Disease Prediction App</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="muted">Featured work</div>
+      <h2>Projects</h2>
+
+      <div class="projects">
+        <div class="card">
+          <h3>Heart Disease Prediction</h3>
+          <p>
+            Built a Streamlit-based ML app to predict heart disease risk using clinical data.
+            Compared multiple models and applied feature engineering to improve performance.
+          </p>
+          <div class="tags">
+            <span class="tag">Machine Learning</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Scikit-learn</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ThuHoangAnh/Heart-Disease-Prediction" target="_blank">GitHub Repository</a>
+            <a class="demo" href="https://heart-disease-prediction-c3ruqi2bkcwzd949snlw6e.streamlit.app" target="_blank">Live Demo</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Video Action Recognition</h3>
+          <p>
+            Built a video classification system using Vision Transformer (ViT) with pretrained
+            VideoMAE. Applied temporal test-time augmentation and achieved 0.78 validation accuracy.
+          </p>
+          <div class="tags">
+            <span class="tag">Deep Learning</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Computer Vision</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ThuHoangAnh/Video-Action-Classification" target="_blank">GitHub Repository</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Environmental Data Collection System using IoT</h3>
+          <p>
+            Designed a distributed sensor network for environmental monitoring and developed
+            a central server for data aggregation, storage, and visualization.
+          </p>
+          <div class="tags">
+            <span class="tag">IoT</span>
+            <span class="tag">Embedded Systems</span>
+            <span class="tag">Data Collection</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="muted">Background</div>
+        <h2>Experience & Education</h2>
+
+        <h3>Technical Support Engineer</h3>
+        <p>Jan 2024 – Present</p>
+        <p>
+          Diagnosed recurring customer system issues using logs and performance traces,
+          collaborated with engineering teams, and improved troubleshooting efficiency.
+        </p>
+
+        <h3 style="margin-top: 24px;">Network Engineer</h3>
+        <p>2017 – 2019</p>
+        <p>
+          Configured and troubleshot network security devices and supported stable,
+          secure enterprise environments.
+        </p>
+
+        <h3 style="margin-top: 24px;">Education</h3>
+        <p>B.E. Electronics & Telecommunications Engineering</p>
+        <p>B.A. English Linguistics and Literature</p>
+      </div>
+
+      <div class="card">
+        <div class="muted">Core stack</div>
+        <h2>Skills</h2>
+        <div class="skills">
+          <span>Python</span>
+          <span>PyTorch</span>
+          <span>Scikit-learn</span>
+          <span>Streamlit</span>
+          <span>Transformers</span>
+          <span>Pandas</span>
+          <span>NumPy</span>
+          <span>Matplotlib</span>
+          <span>Git</span>
+          <span>SQL</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="footer">
+        <div>
+          <h2 style="margin-bottom: 8px;">Let’s connect</h2>
+          <p>Open to AI/ML opportunities, collaboration, and technical discussions.</p>
+        </div>
+        <div class="buttons">
+          <a class="btn btn-secondary" href="https://github.com/ThuHoangAnh" target="_blank">GitHub</a>
+          <a class="btn btn-primary" href="mailto:anhthu.hoang2494@gmail.com">Email</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
